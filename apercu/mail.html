@@ -23,4 +23,8 @@ const v={ENTREPRISE:h(q.get("n")),SITE:h(q.get("s")),SCORE_ACTUEL:h(q.get("sc"))
  LIEN_SUIVI:"https://noablenner.github.io/demos/apercu/?id="+encodeURIComponent(q.get("id")||"")};
 let x=document.getElementById("t").innerHTML; for(const k in v) x=x.split("{{"+k+"}}").join(v[k]);
 document.getElementById("out").innerHTML=x;
+// Score bon (> 80) ou absent : on retire le bloc score, l'argument reste le prix.
+const sc=parseInt(q.get("sc"),10);
+if(!(sc<=80)){const m=[...document.querySelectorAll("#out td")].filter(td=>td.textContent.trim().startsWith("// score de performance")).pop();
+ const row=m&&m.closest('table[bgcolor="#110D1F"]').closest("tr"); if(row) row.remove();}
 </script></body></html>
