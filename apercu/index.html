@@ -29,5 +29,31 @@
   <p class="retour"><span>↩</span> Retournez sur l'email et répondez-moi. Même un simple «&nbsp;ok&nbsp;» suffit.</p>
   <p class="sign">Noa · Nodeflow</p>
 </main>
+<script>
+// Compteur de clics Nodeflow : une "vue" par prospect et par session, puis la durée passée sur la page.
+(function () {
+  var q = new URLSearchParams(location.search), id = q.get("id");
+  if (!id) return;
+  var H = "https://hook.eu1.make.com/guo418fal192kma5yyw8dd2o13p8po9i", t0 = Date.now(), vu = false;
+  function p(ev, extra) {
+    var o = { id: id, ev: q.get("test") ? "test-" + ev : ev, ua: navigator.userAgent.slice(0, 180), ref: document.referrer.slice(0, 120),
+      lang: navigator.language || "", ecran: screen.width + "x" + screen.height, v: q.get("v") || "" };
+    for (var k in extra) o[k] = extra[k];
+    return H + "?" + new URLSearchParams(o).toString();
+  }
+  var cle = "nf-vu-" + id, deja = false;
+  try { deja = sessionStorage.getItem(cle) === "1"; } catch (e) {}
+  setTimeout(function () {
+    if (document.visibilityState !== "visible" || deja) return;
+    vu = true; try { sessionStorage.setItem(cle, "1"); } catch (e) {}
+    new Image().src = p("vue", {});
+  }, 1500);
+  window.addEventListener("pagehide", function () {
+    if (!vu) return;
+    var d = Math.round((Date.now() - t0) / 1000), u = p("sortie", { d: d });
+    if (navigator.sendBeacon) navigator.sendBeacon(u); else new Image().src = u;
+  });
+})();
+</script>
 </body>
 </html>
