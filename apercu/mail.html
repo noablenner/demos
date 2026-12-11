@@ -24,6 +24,7 @@ const v={ENTREPRISE:h(q.get("n")),SITE:h(q.get("s")),SCORE_ACTUEL:h(q.get("sc"))
  LIEN_SUIVI:"https://noablenner.github.io/demos/apercu/?id="+encodeURIComponent(q.get("id")||"")+(q.get("v")?"&v="+encodeURIComponent(q.get("v")):"")};
 let x=document.getElementById("t").innerHTML; for(const k in v) x=x.split("{{"+k+"}}").join(v[k]);
 if(/^[AEIOUYÉÈaeiouyéè]/.test(v.ENTREPRISE)) x=x.split("de "+v.ENTREPRISE).join("d'"+v.ENTREPRISE);
+x=x.split("de le ").join("du ").split("de les ").join("des ").split("pour le ").join("pour le ");
 document.getElementById("out").innerHTML=x;
 if(!q.get("acc")){const a=document.getElementById("acc"); if(a) a.remove();} else {const a=document.getElementById("acc"); a.removeAttribute("id");}
 // Score bon (> 80) ou absent : on retire le bloc score, l'argument reste le prix.
