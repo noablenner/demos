@@ -32,11 +32,13 @@
 <script>
 // Compteur de clics Nodeflow : une "vue" par prospect et par session, puis la durée passée sur la page.
 (function () {
-  var q = new URLSearchParams(location.search), id = q.get("id");
+  var q = new URLSearchParams(location.search), id = q.get("id"), moi = false;
+  // Navigateurs de Noa : ouvrir une fois la page avec ?moi=1 pour que ses propres vues soient marquées "moi-".
+  try { if (q.get("moi") === "1") localStorage.setItem("nf-moi", "1"); moi = localStorage.getItem("nf-moi") === "1"; } catch (e) {}
   if (!id) return;
   var H = "https://hook.eu1.make.com/guo418fal192kma5yyw8dd2o13p8po9i", t0 = Date.now(), vu = false;
   function p(ev, extra) {
-    var o = { id: id, ev: q.get("test") ? "test-" + ev : ev, ua: navigator.userAgent.slice(0, 180), ref: document.referrer.slice(0, 120),
+    var o = { id: id, ev: (q.get("test") ? "test-" : moi ? "moi-" : "") + ev, ua: navigator.userAgent.slice(0, 180), ref: document.referrer.slice(0, 120),
       lang: navigator.language || "", ecran: screen.width + "x" + screen.height, v: q.get("v") || "" };
     for (var k in extra) o[k] = extra[k];
     return H + "?" + new URLSearchParams(o).toString();
